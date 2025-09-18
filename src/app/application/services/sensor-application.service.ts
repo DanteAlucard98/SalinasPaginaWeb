@@ -297,7 +297,7 @@ export class SensorApplicationService {
     return new Observable<SensorData>(observer => {
       // Importar Socket.IO dinámicamente
       import('socket.io-client').then(({ io }) => {
-        const socket = io('http://localhost:3000');
+        const socket = io('https://sensoressal.duckdns.org');
 
         // Escuchar datos en tiempo real del simulador
         socket.on('sensor-reading', (data: any) => {

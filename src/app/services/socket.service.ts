@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class SocketService {
   private socket: Socket;
-  private url = 'http://localhost:3000'; // Cambia esta URL por la de tu servidor
+  private url = 'https://sensoressal.duckdns.org'; // URL del servidor de producción
 
   constructor() {
     this.socket = io(this.url, {

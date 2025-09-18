@@ -12,7 +12,7 @@ import { BackendResponse } from '../../core/interfaces/sensor-repository.interfa
 })
 export class SocketRepositoryService implements ISensorRepository {
   private socket: Socket;
-  private url = 'http://localhost:3000'; // Cambia esta URL por la de tu servidor
+  private url = 'https://sensoressal.duckdns.org'; // URL del servidor de producción
 
   constructor() {
     this.socket = io(this.url, {
@@ -70,7 +70,7 @@ export class SocketRepositoryService implements ISensorRepository {
   getSensorData(sensorId: string, limit?: number): Observable<BackendResponse> {
     return new Observable(observer => {
       // Usar fetch para obtener datos del endpoint HTTP
-      const url = `http://localhost:3000/api/readings/device/${sensorId}`;
+      const url = `https://sensoressal.duckdns.org/api/readings/device/${sensorId}`;
 
       fetch(url)
         .then(response => {
