@@ -1,0 +1,38 @@
+<div>
+  <h1>Dashboard de Sensores</h1>
+  <p>¡La aplicación está funcionando correctamente!</p>
+
+  <!-- Indicador de última actualización -->
+  <div class="update-indicator">
+    <span class="update-label">Última actualización:</span>
+    <span class="update-time">{{ lastUpdateTime | date:'HH:mm:ss' }}</span>
+    <span class="update-status">🗄️ Datos reales de la base de datos + Socket.IO</span>
+  </div>
+
+  <!-- Gráficos de sensores reales -->
+  <div *ngIf="sensors$ | async as sensors">
+    <h2>Gráficos de Sensores</h2>
+
+    <!-- Gráfico de Temperatura -->
+    <div *ngIf="sensors[0] as tempSensor" class="sensor-chart-section">
+      <h3>{{ tempSensor.name }}</h3>
+      <app-sensor-line-chart
+        [sensorData]="(tempSensorData$ | async) || []"
+        [sensor]="tempSensor"
+        [realTime]="true"
+        [maxDataPoints]="20">
+      </app-sensor-line-chart>
+    </div>
+
+    <!-- Gráfico de Humedad -->
+    <div *ngIf="sensors[1] as humSensor" class="sensor-chart-section">
+      <h3>{{ humSensor.name }}</h3>
+      <app-sensor-line-chart
+        [sensorData]="(humSensorData$ | async) || []"
+        [sensor]="humSensor"
+        [realTime]="true"
+        [maxDataPoints]="20">
+      </app-sensor-line-chart>
+    </div>
+  </div>
+</div>

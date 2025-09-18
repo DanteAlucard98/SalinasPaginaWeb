@@ -1,0 +1,31 @@
+<div class="sensor-chart-container">
+  <!-- Título del sensor -->
+  <div class="sensor-title">
+    <h2>{{ sensor ? sensor.name.toUpperCase() : 'SENSOR' }}</h2>
+    <span class="developer-label">DESARROLLADOR-API'S</span>
+  </div>
+
+  <!-- Valor actual -->
+  <div class="current-value-section">
+    <div class="current-value-label">ÚLTIMO VALOR</div>
+    <div class="current-value">
+      {{ getCurrentValue() | number:'1.2-2' }} {{ sensor?.configuration?.unit || '' }}
+    </div>
+    <div class="current-timestamp">
+      {{ getCurrentTimestamp() | date:'HH:mm:ss dd/MM/yy' }}
+    </div>
+  </div>
+
+  <!-- Gráfica de línea -->
+  <div class="chart-container">
+    <canvas #chartCanvas class="chart-canvas"></canvas>
+    <div class="loading-overlay" *ngIf="isLoading">
+      <mat-spinner diameter="30"></mat-spinner>
+    </div>
+  </div>
+
+  <!-- Mensaje cuando no hay datos -->
+  <div class="no-data-message" *ngIf="sensorData.length === 0">
+    <p>No hay datos disponibles</p>
+  </div>
+</div>
